@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Facebook, Instagram } from "lucide-react";
 import Image from "next/image";
 import { PrivacyPolicyModal } from "@/components/PrivacyPolicyModal";
 import { TermsOfServiceModal } from "@/components/TermsOfServiceModal";
+import { LICENSE_AGENCY, LICENSE_LOOKUP_URL, LICENSE_NUMBER, LICENSE_TYPE } from "@/lib/license";
 
 /* Served from /public instead of res.cloudinary.com: the remote copy forced a
    cross-origin DNS + TLS handshake on the critical path and shipped the full
@@ -49,26 +49,6 @@ export function Footer() {
               Central Valley’s Residential Treatment Center for Youth. Compassionate care for
               adolescents and their families.
             </p>
-            <div className="flex gap-4">
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 bg-white border border-slate-200 rounded-full text-primary hover:bg-[#32A5DA] hover:text-white hover:border-[#32A5DA] transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 bg-white border border-slate-200 rounded-full text-primary hover:bg-[#32A5DA] hover:text-white hover:border-[#32A5DA] transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-            </div>
           </div>
 
           <div>
@@ -149,8 +129,19 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-slate-200 pt-2 pb-2 text-center text-sm text-slate-500">
-          © {new Date().getFullYear()} Teen Harbor. All Rights Reserved.
+        <div className="border-t border-slate-200 px-5 pt-3 pb-3 text-center text-sm text-slate-500 space-y-1">
+          <p>
+            Licensed by the {LICENSE_AGENCY} · {LICENSE_TYPE} License #{LICENSE_NUMBER} ·{" "}
+            <a
+              href={LICENSE_LOOKUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#32A5DA] hover:underline"
+            >
+              Verify license
+            </a>
+          </p>
+          <p>© {new Date().getFullYear()} Teen Harbor. All Rights Reserved.</p>
         </div>
       </footer>
       <PrivacyPolicyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />

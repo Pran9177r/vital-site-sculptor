@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 
 import logoWordmark from "@/assets/logo-teen-harbor.png";
+import { LICENSE_AGENCY, LICENSE_LOOKUP_URL, LICENSE_NUMBER, LICENSE_TYPE } from "@/lib/license";
 import { Reveal, useActiveSection, useParallax, useScrolled, useSmoothScroll } from "@/lib/motion";
 import {
   NavigationMenu,
@@ -207,8 +208,13 @@ const ACCREDITATIONS = [
   },
 ];
 
-const TRUST = [
-  { value: "Licensed", label: "By the State of California" },
+const TRUST: { value: string; label: string; href?: string; linkText?: string }[] = [
+  {
+    value: "Licensed",
+    label: `${LICENSE_AGENCY} ${LICENSE_TYPE} License #${LICENSE_NUMBER}`,
+    href: LICENSE_LOOKUP_URL,
+    linkText: "Verify on the CDSS facility search",
+  },
   { value: "Accredited", label: "Joint Commission Gold Seal" },
   { value: "24/7", label: "Awake overnight supervision" },
 ];
@@ -713,6 +719,16 @@ export default function Page() {
               <div className="text-center sm:text-left">
                 <p className="text-3xl font-semibold text-primary">{t.value}</p>
                 <p className="mt-2 text-sm text-slate-600">{t.label}</p>
+                {t.href && (
+                  <a
+                    href={t.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-block text-sm text-[#32A5DA] hover:underline"
+                  >
+                    {t.linkText} &rarr;
+                  </a>
+                )}
               </div>
             </Reveal>
           ))}

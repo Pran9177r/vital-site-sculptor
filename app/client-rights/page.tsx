@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { pageMetadata } from "@/lib/seo";
+import { LICENSE_AGENCY, LICENSE_LOOKUP_URL, LICENSE_NUMBER, LICENSE_TYPE } from "@/lib/license";
 
 export const metadata: Metadata = pageMetadata({
   title: "Client Rights & Grievance Procedure",
@@ -178,7 +179,16 @@ export default function ClientRightsPage() {
           </h1>
           <div className="mb-10 p-5 bg-slate-50 rounded-xl border border-slate-100 text-slate-700 space-y-1">
             <p>
-              <span className="font-semibold">Facility License Number:</span> 107207270
+              <span className="font-semibold">Facility License Number:</span> {LICENSE_NUMBER} (
+              {LICENSE_AGENCY} {LICENSE_TYPE}) ·{" "}
+              <a
+                href={LICENSE_LOOKUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={link}
+              >
+                Verify license
+              </a>
             </p>
             <p>
               <span className="font-semibold">Website:</span>{" "}

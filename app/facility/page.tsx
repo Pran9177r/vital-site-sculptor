@@ -18,15 +18,6 @@ const LOCATIONS = {
     zoom: 10,
     comingSoon: false,
   },
-  next: {
-    name: "Teen Harbor — New Location",
-    address: "6667 N Van Ness Blvd, Fresno, CA 93711",
-    tooltip: "Opening Soon",
-    lng: -119.835441,
-    lat: 36.834797,
-    zoom: 12,
-    comingSoon: true,
-  },
 } as const;
 
 const FACILITY_IMAGES = [
@@ -44,20 +35,6 @@ const FACILITY_IMAGES = [
   { src: "/cloudinary/ChatGPT_Image_Aug_23_2026_at_03_33_36_AM_asi9ud.png", alt: "Bright, comfortable bedroom with two beds" },
   { src: "/cloudinary/ChatGPT_Image_Aug_23_2026_at_04_07_16_AM_wcrwkq.png", alt: "Modern bathroom shower with built-in shelf" },
   { src: "/cloudinary/a9ddd34c-3e2d-434e-a1b6-6c6f61180294_q6z8ke.png", alt: "Outdoor swimming pool with water feature" },
-];
-
-const VAN_NESS_IMAGES = [
-  { src: "/cloudinary/1_nr2aep.jpg", alt: "Front exterior of the Van Ness residence at dusk with circular driveway" },
-  { src: "/cloudinary/2_p7trzx.jpg", alt: "Living room with vaulted wood ceiling and doors opening to the yard" },
-  { src: "/cloudinary/4_tu86q4.jpg", alt: "Open kitchen with large island, double ovens and quartz counters" },
-  { src: "/cloudinary/3_ctc4vh.jpg", alt: "Great room with fireplace and floor-to-ceiling windows to the garden" },
-  { src: "/cloudinary/5_pgdkjr.jpg", alt: "Bright bedroom with ceiling fan and hardwood floors" },
-  { src: "/cloudinary/6_tgyyd2.jpg", alt: "Bathroom with glass shower, soaking tub and a window overlooking mature trees" },
-  { src: "/cloudinary/8_jlf6fk.jpg", alt: "Covered back patio and landscaped lawn at dusk" },
-  { src: "/cloudinary/7_puwx4l.jpg", alt: "Backyard swimming pool with the residence lit up at dusk" },
-  { src: "/cloudinary/WhatsApp_Image_2026-09-05_at_0.51.54_hc6atl.jpg", alt: "New location photo 1" },
-  { src: "/cloudinary/WhatsApp_Image_2026-09-05_at_03.51.54_emiimu.jpg", alt: "New location photo 2" },
-  { src: "/cloudinary/WhatsApp_Image_2026-09-05_at_04.51.54_eroc50.jpg", alt: "New location photo 3" },
 ];
 
 export default function FacilityPage() {
@@ -133,26 +110,6 @@ export default function FacilityPage() {
         </div>
       </section>
 
-      {/* Van Ness House Section */}
-      <section className="py-16 md:py-24 bg-[#E8F3FC]">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
-            <Reveal>
-              <span className="eyebrow">Opening Soon</span>
-            </Reveal>
-            <Reveal delay={100}>
-              <h2 className="mt-4 text-3xl md:text-4xl text-slate-900">Our New Home on Van Ness</h2>
-            </Reveal>
-            <Reveal delay={200}>
-              <p className="mt-4 text-slate-600 max-w-2xl mx-auto">
-                Set on a private, tree-lined lot at 6667 N Van Ness Blvd in Fresno, our second residence brings the same warm, home-like care to a bright, fully renovated single-story home with open living spaces, comfortable bedrooms, a chef&apos;s kitchen, and a large backyard with a pool.
-              </p>
-            </Reveal>
-          </div>
-          <FacilityGallery images={VAN_NESS_IMAGES} />
-        </div>
-      </section>
-
       {/* Map Section */}
       <section className="bg-white py-16 md:py-24 text-slate-900 relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-5 relative z-10">
@@ -162,7 +119,7 @@ export default function FacilityPage() {
             </Reveal>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="mx-auto max-w-3xl">
             {/* Map 1: Current */}
             <Reveal delay={100}>
               <div className="bg-white p-4 md:p-6 rounded-[2rem] border border-slate-100 shadow-xl h-full flex flex-col">
@@ -199,52 +156,6 @@ export default function FacilityPage() {
                     className="inline-flex items-center gap-2 mt-4 text-amber-500 hover:text-amber-600 font-semibold transition-colors"
                   >
                     Get Directions <span aria-hidden="true">&rarr;</span>
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Map 2: Next (Coming Soon) */}
-            <Reveal delay={200}>
-              <div className="bg-white p-4 md:p-6 rounded-[2rem] border border-slate-100 shadow-xl h-full flex flex-col relative">
-                <div className="aspect-square md:aspect-video w-full rounded-2xl overflow-hidden shadow-inner border border-slate-200 mb-6 relative">
-                  {/* Prominent Coming Soon Badge (Bottom Centered) */}
-                  <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 pointer-events-none w-max max-w-[90%]">
-                    <div className="bg-amber-500 text-white px-5 md:px-6 py-2.5 rounded-full font-bold text-sm md:text-base tracking-[0.15em] uppercase shadow-[0_8px_30px_rgba(245,158,11,0.5)] border border-white/30 flex items-center gap-3 backdrop-blur-md">
-                      <span className="relative flex h-2.5 w-2.5 md:h-3 md:w-3">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 md:h-3 md:w-3 bg-white"></span>
-                      </span>
-                      Coming Soon
-                    </div>
-                  </div>
-                  
-                  <Map center={[LOCATIONS.next.lng, LOCATIONS.next.lat]} zoom={LOCATIONS.next.zoom}>
-                    <MapMarker longitude={LOCATIONS.next.lng} latitude={LOCATIONS.next.lat}>
-                      <MarkerContent>
-                        <div
-                          data-mapcn-marker={LOCATIONS.next.name}
-                          className="size-6 rounded-full border-2 border-white shadow-lg transition-transform hover:scale-125 flex items-center justify-center bg-blue-500"
-                        >
-                          <div className="size-2 rounded-full bg-white animate-ping" />
-                        </div>
-                      </MarkerContent>
-                      <MarkerTooltip>{LOCATIONS.next.tooltip}</MarkerTooltip>
-                    </MapMarker>
-                  </Map>
-                </div>
-                <div className="mt-auto text-center text-slate-600">
-                  <div className="mb-2 flex items-center justify-center gap-3">
-                    <p className="font-semibold text-xl text-slate-900">{LOCATIONS.next.name}</p>
-                  </div>
-                  <p className="text-lg">{LOCATIONS.next.address}</p>
-                  <a 
-                    href={`https://www.google.com/maps/dir/?api=1&destination=${LOCATIONS.next.lat},${LOCATIONS.next.lng}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 mt-4 text-amber-500 hover:text-amber-600 font-semibold transition-colors"
-                  >
-                    View on Maps <span aria-hidden="true">&rarr;</span>
                   </a>
                 </div>
               </div>
