@@ -95,6 +95,14 @@ export function Footer() {
             </h3>
             <ul className="space-y-3.5 text-base text-slate-600">
               <li>
+                <Link
+                  href="/client-rights"
+                  className="hover:text-[#32A5DA] transition-colors inline-block"
+                >
+                  Client Rights &amp; Grievances
+                </Link>
+              </li>
+              <li>
                 <button
                   type="button"
                   onClick={() => setPrivacyOpen(true)}
