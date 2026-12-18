@@ -487,6 +487,10 @@ export default function ClientRightsPage() {
               "I understand that my signature acknowledges receipt and does not waive any legal or personal rights.",
             ]}
           />
+          <p className="mt-6 p-5 bg-slate-50 rounded-xl border border-slate-100 text-slate-600 italic leading-relaxed">
+            This acknowledgment is reviewed with staff and signed by the client and parent/legal
+            guardian during admission.
+          </p>
         </div>
       </div>
     </div>
